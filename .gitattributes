@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Bundled third-party library — treat as vendored
+vendor/sql-formatter.min.js linguist-vendored
+vendor/sql-formatter.min.js binary

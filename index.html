@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Formatter</title>
+  <meta name="description" content="ブラウザだけで動く、完全オフラインの SQL フォーマッタ / Offline SQL formatter that runs in your browser">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-block">
+        <h1>SQL Formatter</h1>
+        <p data-i18n="subtitle">SQL を貼り付けると見やすく整形します</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ja">日本語</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls" role="toolbar">
+      <label class="field">
+        <span data-i18n="dialect">方言</span>
+        <select id="dialect">
+          <option value="sql">Standard SQL</option>
+          <option value="mysql">MySQL</option>
+          <option value="mariadb">MariaDB</option>
+          <option value="postgresql">PostgreSQL</option>
+          <option value="sqlite">SQLite</option>
+          <option value="bigquery">BigQuery</option>
+          <option value="snowflake">Snowflake</option>
+          <option value="redshift">Redshift</option>
+          <option value="duckdb">DuckDB</option>
+          <option value="clickhouse">ClickHouse</option>
+          <option value="db2">DB2</option>
+          <option value="hive">Hive</option>
+          <option value="spark">Spark</option>
+          <option value="n1ql">N1QL</option>
+          <option value="plsql">PL/SQL (Oracle)</option>
+          <option value="tidb">TiDB</option>
+          <option value="transactsql">T-SQL (SQL Server)</option>
+          <option value="trino">Trino / Presto</option>
+          <option value="singlestoredb">SingleStoreDB</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="indent">インデント</span>
+        <select id="indent">
+          <option value="2">2 spaces</option>
+          <option value="4" selected>4 spaces</option>
+          <option value="tab">Tab</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="keywordCase">キーワード</span>
+        <select id="keyword-case">
+          <option value="upper" selected>UPPER</option>
+          <option value="lower">lower</option>
+          <option value="preserve">preserve</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="logicalOperator">論理演算子</span>
+        <select id="logical-newline">
+          <option value="before" selected data-i18n="before">前で改行</option>
+          <option value="after" data-i18n="after">後で改行</option>
+        </select>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="auto-format" checked> <span data-i18n="autoFormat">自動整形</span>
+      </label>
+
+      <div class="buttons">
+        <button id="format-btn" type="button" data-i18n="format">整形する</button>
+        <button id="sample-btn" type="button" data-i18n="sample">サンプル</button>
+        <button id="clear-btn" type="button" data-i18n="clear">クリア</button>
+      </div>
+    </div>
+
+    <div class="panes">
+      <section class="pane">
+        <div class="pane-header">
+          <label for="input" data-i18n="inputLabel">入力 SQL</label>
+          <span class="hint" id="input-info"></span>
+        </div>
+        <textarea id="input" data-i18n-placeholder="placeholderIn" placeholder="ここに SQL を貼り付け" spellcheck="false"></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-header">
+          <label for="output" data-i18n="outputLabel">整形結果</label>
+          <div class="pane-actions">
+            <button id="copy-btn" type="button" data-i18n="copy">コピー</button>
+          </div>
+        </div>
+        <textarea id="output" readonly data-i18n-placeholder="placeholderOut" placeholder="整形結果がここに表示されます" spellcheck="false"></textarea>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span data-i18n="poweredBy">整形エンジン:</span>
+    <a href="https://github.com/sql-formatter-org/sql-formatter" target="_blank" rel="noopener">sql-formatter</a>
+    (MIT) ·
+    <a href="https://github.com/maatumo/sql-formatter" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="vendor/sql-formatter.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
