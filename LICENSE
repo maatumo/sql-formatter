@@ -22,9 +22,12 @@ SOFTWARE.
 
 ---
 
-This project bundles the following third-party software:
+This project bundles third-party software. See NOTICE for full upstream
+license texts. Summary:
 
-- sql-formatter (https://github.com/sql-formatter-org/sql-formatter)
-  Copyright (c) 2016-2024 sql-formatter contributors
+- sql-formatter v15.7.4 (https://github.com/sql-formatter-org/sql-formatter)
+  Copyright (c) 2016-2020 ZeroTurnaround LLC
+  Copyright (c) 2020-2021 George Leslie-Waksman and other contributors
+  Copyright (c) 2021-Present inferrinizzard and other contributors
   Licensed under the MIT License.
   Bundled at: vendor/sql-formatter.min.js

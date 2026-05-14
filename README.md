@@ -28,4 +28,4 @@ Open `index.html` in any modern browser, or visit the demo above. Paste SQL, pic
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Bundled third-party software and their upstream license texts are listed in [NOTICE](NOTICE).
